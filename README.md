@@ -1,294 +1,100 @@
 # AI Learning Studio
 
-> An AI-powered Learning Management System (LMS) built using Java, Spring Boot, Microservices, and Large Language Models (LLMs) to deliver intelligent course generation, contextual question answering, document-based learning, and personalized educational experiences.
+AI Learning Studio is a planned production-grade, cloud-native learning platform built with Java, Spring Boot, Spring Cloud, Gradle, and microservices. This repository is currently in **Phase 1: Project Bootstrap** and intentionally contains only the project foundation.
 
-![Java](https://img.shields.io/badge/Java-17-orange)
-![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3.x-brightgreen)
-![Gradle](https://img.shields.io/badge/Gradle-Build-blue)
-![Microservices](https://img.shields.io/badge/Architecture-Microservices-success)
-![License](https://img.shields.io/badge/License-MIT-blue)
+> Phase 1 does not include business logic, REST APIs, controllers, entities, database configuration, authentication, or service-specific implementations.
 
----
-
-## 📖 Overview
-
-AI Learning Studio is a production-grade Learning Management System that leverages Generative AI and Retrieval-Augmented Generation (RAG) to create personalized learning experiences.
-
-The platform enables users to:
-
-- 📚 Generate AI-powered learning courses
-- 🤖 Chat with uploaded documents
-- 📝 Generate quizzes automatically
-- 💬 Ask contextual questions
-- 📈 Track learning progress
-- 🔍 Perform semantic search using embeddings
-- 📊 Monitor analytics and user engagement
-
-The application follows a modern cloud-native microservices architecture.
-
----
-
-## 🚀 Features
-
-### Authentication
-- JWT Authentication
-- Refresh Tokens
-- Role-Based Access Control (RBAC)
-- Spring Security 6
-
-### AI Features
-- AI Course Generation
-- Contextual Question Answering
-- AI Chat Assistant
-- Quiz Generation
-- Personalized Learning Paths
-- Prompt Templates
-- Streaming Responses
-- Retrieval-Augmented Generation (RAG)
-
-### Document Processing
-- PDF Upload
-- DOCX Upload
-- Markdown Upload
-- Text Extraction
-- Chunking
-- Embedding Generation
-- Semantic Search
-
-### Learning Platform
-- Course Management
-- Lesson Management
-- Quiz Management
-- Progress Tracking
-- Notifications
-- Analytics Dashboard
-
----
-
-# 🏗 Architecture
-
-```
-                        API Gateway
-                             │
-         ┌───────────────────┼────────────────────┐
-         │                   │                    │
-         ▼                   ▼                    ▼
-   Auth Service        User Service      Course Service
-                                               │
-                        ┌──────────────────────┴───────────────┐
-                        ▼                                      ▼
-                Document Service                     LLM Service
-                        │                                      │
-                        └──────────────┬───────────────────────┘
-                                       ▼
-                                  Chat Service
-                                       │
-                          ┌────────────┴────────────┐
-                          ▼                         ▼
-                 Notification Service      Analytics Service
-```
-
----
-
-# 🧩 Microservices
-
-- Config Server
-- Service Registry (Eureka)
-- API Gateway
-- Auth Service
-- User Service
-- Course Service
-- Document Service
-- LLM Service
-- Chat Service
-- Quiz Service
-- Notification Service
-- Analytics Service
-- Common Library
-
----
-
-# 🛠 Tech Stack
-
-## Backend
+## Technology Stack
 
 - Java 17
-- Spring Boot 3
-- Spring Cloud
-- Spring Security
-- Spring WebFlux
-- Spring Data JPA
-- Spring Data MongoDB
-- Hibernate
-- Gradle
+- Gradle multi-module build
+- Spring Boot dependency alignment
+- Spring Cloud dependency alignment
+- JUnit 5 for test execution
+- Docker, Kubernetes, and GitHub Actions directories reserved for future infrastructure work
 
-## Databases
+## Project Structure
 
-- PostgreSQL
-- MongoDB
-- Redis
-
-## Messaging
-
-- Apache Kafka
-
-## AI
-
-- OpenAI API
-- Azure OpenAI (Configurable)
-- Embeddings
-- Retrieval-Augmented Generation (RAG)
-
-## Cloud & DevOps
-
-- Docker
-- Docker Compose
-- Kubernetes
-- GitHub Actions
-
-## Monitoring
-
-- Spring Boot Actuator
-- Prometheus
-- Grafana
-
-## Testing
-
-- JUnit 5
-- Mockito
-- Testcontainers
-
----
-
-# 📂 Repository Structure
-
-```
-ai-learning-studio
-
-├── config-server
-├── service-registry
-├── api-gateway
-├── common-library
-├── auth-service
-├── user-service
-├── course-service
-├── document-service
-├── llm-service
-├── chat-service
-├── quiz-service
-├── notification-service
-├── analytics-service
-├── docker
-├── kubernetes
-├── docs
-└── README.md
+```text
+ai-learning-studio/
+├── common-library/
+├── config-server/
+├── service-registry/
+├── api-gateway/
+├── auth-service/
+├── user-service/
+├── course-service/
+├── document-service/
+├── llm-service/
+├── chat-service/
+├── quiz-service/
+├── notification-service/
+├── analytics-service/
+├── docker/
+├── k8s/
+├── docs/
+│   └── adr/
+├── .github/
+│   └── workflows/
+├── build.gradle
+├── settings.gradle
+└── gradlew
 ```
 
----
+## Modules
 
-# 🔐 Security
+| Module | Phase 1 Purpose |
+| --- | --- |
+| `common-library` | Shared library module scaffold only. |
+| `config-server` | Configuration service scaffold only. |
+| `service-registry` | Service discovery scaffold only. |
+| `api-gateway` | Gateway scaffold only. |
+| `auth-service` | Authentication service scaffold only. |
+| `user-service` | User service scaffold only. |
+| `course-service` | Course service scaffold only. |
+| `document-service` | Document service scaffold only. |
+| `llm-service` | LLM integration service scaffold only. |
+| `chat-service` | Chat service scaffold only. |
+| `quiz-service` | Quiz service scaffold only. |
+| `notification-service` | Notification service scaffold only. |
+| `analytics-service` | Analytics service scaffold only. |
 
-- JWT Authentication
-- Refresh Tokens
-- Role-Based Authorization
-- Password Encryption (BCrypt)
-- Secure REST APIs
-- API Gateway Authentication
+Each module has the standard Gradle source layout:
 
----
-
-# 📈 Monitoring
-
-- Centralized Logging
-- Correlation IDs
-- Distributed Tracing
-- Prometheus Metrics
-- Grafana Dashboards
-- Health Checks
-
----
-
-# 🐳 Deployment
-
-- Docker
-- Docker Compose
-- Kubernetes
-- GitHub Actions CI/CD
-
----
-
-# 🧪 Testing
-
-- Unit Tests
-- Integration Tests
-- API Tests
-- Testcontainers
-- MockMvc
-- Mockito
-
----
-
-# 📋 Development Workflow
-
-```
-main
-│
-└── develop
-      │
-      ├── feature/auth-service
-      ├── feature/course-service
-      ├── feature/document-service
-      ├── feature/chat-service
-      ├── feature/quiz-service
-      └── feature/analytics-service
+```text
+src/main/java
+src/main/resources
+src/test/java
+src/test/resources
 ```
 
----
+## Development Workflow
 
-# 📌 Roadmap
+1. Work from feature branches only. For Phase 1, use `feature/bootstrap`.
+2. Do not commit directly to `main` or `develop`.
+3. Keep bootstrap changes limited to build configuration, documentation, and empty project structure.
+4. Run the full build before committing:
 
-- [ ] Repository Setup
-- [ ] Gradle Multi-Module Architecture
-- [ ] Config Server
-- [ ] Eureka Service Registry
-- [ ] API Gateway
-- [ ] JWT Authentication
-- [ ] User Management
-- [ ] AI Course Generation
-- [ ] Document Processing
-- [ ] RAG Pipeline
-- [ ] AI Chat
-- [ ] Quiz Generation
-- [ ] Kafka Integration
-- [ ] Redis Caching
-- [ ] Docker
-- [ ] Kubernetes
-- [ ] Monitoring
-- [ ] CI/CD
-- [ ] Production Deployment
+   ```bash
+   ./gradlew clean build
+   ```
 
----
+5. Use Conventional Commits, for example:
 
-# 🎯 Project Goals
+   ```text
+   chore(project): initialize bootstrap project structure
+   ```
 
-- Demonstrate enterprise-grade Java backend development
-- Showcase microservices architecture
-- Integrate Generative AI into a real-world application
-- Follow modern software engineering best practices
-- Build a scalable and cloud-native platform suitable for production
+## Build
 
----
+Use the Gradle Wrapper:
 
-## 👨‍💻 Author
+```bash
+./gradlew clean build
+```
 
-**Parth Joshi**
+The root Gradle build configures Java 17 source and target compatibility for all modules and shares dependency alignment across subprojects.
 
-Senior Software Engineer | Java Backend Developer
+## Architecture Status
 
-Specializing in Java, Spring Boot, Microservices, Distributed Systems, Cloud-Native Applications, and AI-powered Backend Solutions.
-
----
-
-## 📄 License
-
-This project is licensed under the MIT License.
+This repository currently defines the intended module boundaries only. Future phases can add service-specific Spring Boot applications, APIs, persistence, authentication, messaging, observability, and deployment manifests in controlled increments.
