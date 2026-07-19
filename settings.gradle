@@ -1,0 +1,29 @@
+pluginManagement {
+    repositories {
+        gradlePluginPortal()
+        mavenCentral()
+    }
+}
+
+dependencyResolutionManagement {
+    repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+    repositories {
+        mavenCentral()
+    }
+}
+
+rootProject.name = 'ai-learning-studio'
+
+include 'common-library'
+include 'config-server'
+include 'service-registry'
+include 'api-gateway'
+include 'auth-service'
+include 'user-service'
+include 'course-service'
+include 'document-service'
+include 'llm-service'
+include 'chat-service'
+include 'quiz-service'
+include 'notification-service'
+include 'analytics-service'
